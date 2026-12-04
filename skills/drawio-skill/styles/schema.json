@@ -46,7 +46,10 @@
             "xml",
             "image",
             "built-in",
-            "hand-authored"
+            "hand-authored",
+            "url",
+            "folder",
+            "skill"
           ]
         },
         "path": {

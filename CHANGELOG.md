@@ -5,6 +5,16 @@ on [Keep a Changelog](https://keepachangelog.com/), and the project follows
 semantic-ish versioning (the `metadata.version` field in
 `skills/drawio-skill/SKILL.md`).
 
+## [Unreleased]
+
+### Added
+
+- **Style presets: learn from a brand source**: the learn flow now accepts an
+  `http(s)://` URL, a design-token folder, or an installed skill directory.
+  The new design-source extraction path treats the content as untrusted data,
+  maps brand colours to palette slots, checks 4.5:1 text contrast, and records
+  `source.type` as `url`, `folder`, or `skill` (added to `schema.json`).
+
 ## [3.5.0] - 2026-11-22
 
 ### Fixed
