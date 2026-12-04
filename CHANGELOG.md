@@ -5,6 +5,18 @@ on [Keep a Changelog](https://keepachangelog.com/), and the project follows
 semantic-ish versioning (the `metadata.version` field in
 `skills/drawio-skill/SKILL.md`).
 
+## [Unreleased]
+
+### Added
+
+- **Design rules**: new `references/design-rules.md` with the remove test, a
+  per-page complexity budget for hand-authored diagrams (9 nodes, 12 edges,
+  2 accent cells, 2 callouts; source-backed imports and `autolayout.py`
+  graphs exempt), the focal-accent rule, universal anti-patterns in draw.io
+  terms, and a pre-output checklist. The creation workflow now states a
+  one-line plan before drawing and runs the checklist before the first
+  export. Adapted from diagram-design (MIT).
+
 ## [3.5.0] - 2026-11-22
 
 ### Fixed

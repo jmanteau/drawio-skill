@@ -19,6 +19,7 @@ and accessible publishing over a shared Diagram IR.
 | Request | Route |
 | --- | --- |
 | Natural-language diagram with precise styling | Read `references/diagram-types.md`, then `references/xml-authoring.md` and author XML |
+| What to leave out, how much fits on one page, focal accent, pre-export checklist | Read `references/design-rules.md` |
 | Standard flowchart/mindmap/gantt/timeline/etc. with no special styling | If draw.io >=30, read `references/mermaid-authoring.md` and convert Mermaid to native `.drawio` |
 | Large graph (~15+ nodes) that needs automatic layout | Use `autolayout.py`; read `references/autolayout.md` before passing any `--layout` value |
 | Code, Terraform, K8s, compose, SQL, OpenAPI, AsyncAPI, or CI source | Use `diagramctl.py build`; read `references/diagram-ir.md` |
@@ -74,7 +75,9 @@ path it found. The bundled exporters resolve it themselves, so a name mismatch
 
 1. Infer the diagram type, audience, scope, output format, and location from the
    request. Ask only when a missing choice materially changes the result;
-   default to PNG plus `.drawio` in the working directory.
+   default to PNG plus `.drawio` in the working directory. Before drawing,
+   state the type, audience, and planned cuts in one line (see
+   `references/design-rules.md`).
 2. Select the authoring route from the table above. For a data-backed diagram,
    prefer Diagram IR and preserve provenance. For a large graph, use an importer
    or `autolayout.py`; do not hand-place more than roughly fifteen nodes.
@@ -90,7 +93,9 @@ path it found. The bundled exporters resolve it themselves, so a name mismatch
    When semantic metadata or an architecture policy is in scope, also run
    `diagramctl.py test`. Do not present inferred semantic findings as verified
    runtime facts.
-5. Export a draft PNG without embedded XML and inspect it visually. Fix obvious
+5. Run the pre-output checklist in `references/design-rules.md`: remove test,
+   complexity budget, focal accent, legend, edge labels, attach points.
+6. Export a draft PNG without embedded XML and inspect it visually. Fix obvious
    overlap, clipping, disconnected edges, edge-through-node routing, stacked
    edges, and unreadable labels. Stop automatic vision repair after two rounds.
    When the drawio binary is unavailable or a visual check is inconclusive,
@@ -98,10 +103,10 @@ path it found. The bundled exporters resolve it themselves, so a name mismatch
    `references/troubleshooting.md`): read each edge's `<path>` segments and
    label anchor coordinates directly — vision alone both misses geometry
    defects and hallucinates new ones.
-6. Show the draft and apply targeted edits. Preserve existing geometry for
+7. Show the draft and apply targeted edits. Preserve existing geometry for
    local changes. Use `sync` for source-backed changes and write a reviewable
    output; use `--prune` only when deletion was requested.
-7. After approval, create final requested formats and report both editable
+8. After approval, create final requested formats and report both editable
    source and export paths.
 
 ## Export invariants

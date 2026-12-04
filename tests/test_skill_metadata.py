@@ -26,6 +26,18 @@ class TestSkillMetadata(unittest.TestCase):
         )
         self.assertEqual(["macos", "linux", "windows"], metadata.get("platforms"))
 
+    def test_linked_references_exist(self):
+        with open(SKILL, encoding="utf-8") as f:
+            text = f.read()
+        skill_dir = os.path.dirname(SKILL)
+        links = set(re.findall(r"`(references/[\w./-]+\.md)`", text))
+        self.assertIn("references/design-rules.md", links)
+        missing = sorted(
+            link for link in links
+            if not os.path.isfile(os.path.join(skill_dir, link))
+        )
+        self.assertEqual([], missing)
+
 
 if __name__ == "__main__":
     unittest.main()
