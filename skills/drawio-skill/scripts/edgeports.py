@@ -44,31 +44,6 @@ _spec = importlib.util.spec_from_file_location(
 validate = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(validate)
 
-# Port coordinates per side. Each entry is (fixed_axis_value, varies_along_x).
-# 'varies_along_x' says which coordinate the evenly-spaced slot fills in.
-SIDES = {
-    "N": (0.0, True),    # top edge:    y=0, x varies
-    "S": (1.0, True),    # bottom edge: y=1, x varies
-    "W": (0.0, False),   # left edge:   x=0, y varies
-    "E": (1.0, False),   # right edge:  x=1, y varies
-}
-
-
-def centre(r):
-    x, y, w, h = r
-    return (x + w / 2.0, y + h / 2.0)
-
-
-def side_facing(src_rect, dst_rect):
-    """Which side of src faces dst: whichever of dx/dy dominates."""
-    sx, sy = centre(src_rect)
-    dx_, dy_ = centre(dst_rect)
-    dx, dy = dx_ - sx, dy_ - sy
-    if abs(dx) >= abs(dy):
-        return "E" if dx >= 0 else "W"
-    return "S" if dy >= 0 else "N"
-
-
 def has_port(style, end):
     """True if the edge already pins this end's port (hand-tuned — leave it)."""
     prefix = "exit" if end == "source" else "entry"
@@ -109,17 +84,18 @@ def assign(cells, by_id):
         for end, me, peer in (("source", src, dst), ("target", dst, src)):
             if has_port(style, end):
                 continue
-            side = side_facing(rects[me], rects[peer])
+            side = validate.side_facing(rects[me], rects[peer])
             groups.setdefault((me, side), []).append((e, end, rects[peer]))
 
     ports = {}
     for (node_id, side), ends in groups.items():
         if len(ends) < 2:
             continue                                # single edge: centre is fine
-        fixed, along_x = SIDES[side]
+        fixed, along_x = validate.SIDES[side]
         # Sort by the far endpoint's position across the axis we spread along.
         # Tie-break on the other axis, then edge id, so the order is total and
         # the output is deterministic.
+        centre = validate.centre
         ends.sort(key=lambda t: (centre(t[2])[0] if along_x else centre(t[2])[1],
                                  centre(t[2])[1] if along_x else centre(t[2])[0],
                                  t[0].get("id") or ""))

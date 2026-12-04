@@ -41,11 +41,25 @@ skipped with a warning — this skill always writes uncompressed XML.
 Usage: python3 validate.py <file.drawio> [--strict] [--json]
 """
 import argparse
+import html
 import json
+import math
+import re
 import sys
 import xml.etree.ElementTree as ET
 
 RESERVED = {"0", "1"}
+GAP = 20       # px of clearance a fix hint aims for
+GRID = 10      # fix-hint moves are rounded up to this grid
+
+# Port coordinates per side. Each entry is (fixed_axis_value, varies_along_x).
+# 'varies_along_x' says which coordinate the evenly-spaced slot fills in.
+SIDES = {
+    "N": (0.0, True),    # top edge:    y=0, x varies
+    "S": (1.0, True),    # bottom edge: y=1, x varies
+    "W": (0.0, False),   # left edge:   x=0, y varies
+    "E": (1.0, False),   # right edge:  x=1, y varies
+}
 
 
 def diag(code, severity, subject, message, fix):
@@ -95,6 +109,48 @@ def overlap(a, b):
     ax, ay, aw, ah = a
     bx, by, bw, bh = b
     return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
+
+
+def centre(r):
+    x, y, w, h = r
+    return (x + w / 2.0, y + h / 2.0)
+
+
+def side_facing(src_rect, dst_rect):
+    """Which side of src faces dst: whichever of dx/dy dominates."""
+    sx, sy = centre(src_rect)
+    dx_, dy_ = centre(dst_rect)
+    dx, dy = dx_ - sx, dy_ - sy
+    if abs(dx) >= abs(dy):
+        return "E" if dx >= 0 else "W"
+    return "S" if dy >= 0 else "N"
+
+
+def label(cell):
+    """Human name of a cell for fix hints: its value with HTML stripped, else id."""
+    text = html.unescape(re.sub(r"<[^>]*>", " ", cell.get("value") or ""))
+    return " ".join(text.split()) or cell.get("id")
+
+
+def overlap_fix(a, b):
+    """Smallest single-axis move of one cell clearing overlap a/b plus GAP.
+
+    ``a``/``b`` are (name, (x, y, w, h)). The distance is rounded up to GRID
+    and a move that would push the cell to a negative coordinate is skipped.
+    """
+    best = None
+    for (name, (x, y, w, h)), (_, (ox, oy, ow, oh)) in ((b, a), (a, b)):
+        for direction, need, axis, start, sign in (
+                ("right", ox + ow + GAP - x, "x", x, 1),
+                ("down", oy + oh + GAP - y, "y", y, 1),
+                ("left", x + w + GAP - ox, "x", x, -1),
+                ("up", y + h + GAP - oy, "y", y, -1)):
+            dist = int(math.ceil(need / GRID - 1e-9)) * GRID
+            new = start + sign * dist
+            if new >= 0 and (best is None or dist < best[0]):
+                best = (dist, f"move {name!r} {direction} {dist}px "
+                              f"(to {axis}={new:g})")
+    return best[1] if best else "move the siblings apart or nest one inside the other"
 
 
 # --- Edge routing geometry -------------------------------------------------
@@ -242,6 +298,25 @@ def route_hits_rect(points, box):
     return False
 
 
+def detour_waypoint(a, b, box):
+    """Waypoint GAP px outside the side of ``box`` nearest segment a-b.
+
+    A mostly-horizontal segment detours over the top or bottom side, a
+    mostly-vertical one around the left or right, whichever the segment's
+    midpoint is closer to. Returns (x, y, where).
+    """
+    x, y, w, h = box
+    cx, cy = centre(box)
+    mx, my = (a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0
+    if abs(b[0] - a[0]) >= abs(b[1] - a[1]):
+        if my - y <= y + h - my:
+            return cx, y - GAP, "above"
+        return cx, y + h + GAP, "below"
+    if mx - x <= x + w - mx:
+        return x - GAP, cy, "left of"
+    return x + w + GAP, cy, "right of"
+
+
 def routes_cross(pa, pb):
     """True if any segment of polyline pa properly crosses any of pb."""
     for a1, a2 in zip(pa, pa[1:]):
@@ -269,12 +344,19 @@ def geometry_warnings(cells, ids, parents):
     leaves = [(vid, box) for vid, box in leaves if box]
     for eid, pts, ends in routed:
         for vid, box in leaves:
-            if vid not in ends and route_hits_rect(pts, box):
-                warns.append(diag(
-                    "W-EDGE-THROUGH-VERTEX", "warning", eid,
-                    f"edge {eid!r} routes through vertex {vid!r}",
-                    "add waypoints (<Array as=\"points\">) so the route goes "
-                    "around the vertex"))
+            if vid in ends or not route_hits_rect(pts, box):
+                continue
+            a, b = next((p, q) for p, q in zip(pts, pts[1:])
+                        if route_hits_rect([p, q], box))
+            wx, wy, where = detour_waypoint(a, b, box)
+            ox, oy = origin(ids[eid], ids)      # waypoints are parent-relative
+            warns.append(diag(
+                "W-EDGE-THROUGH-VERTEX", "warning", eid,
+                f"edge {eid!r} routes through vertex {vid!r} "
+                f"(segment ({a[0]:g},{a[1]:g})-({b[0]:g},{b[1]:g}))",
+                f"add a waypoint at ({wx - ox:g},{wy - oy:g}) "
+                f"(<Array as=\"points\">), {GAP}px {where} "
+                f"{label(ids[vid])!r}, so the route goes around it"))
     # Edge-edge crossings (both routes known).
     for i in range(len(routed)):
         for j in range(i + 1, len(routed)):
@@ -372,10 +454,12 @@ def check_page(diagram):
         for j in range(i + 1, len(boxes)):
             (ia, pa, ra), (ib, pb, rb) = boxes[i], boxes[j]
             if pa == pb and overlap(ra, rb):
+                ow = min(ra[0] + ra[2], rb[0] + rb[2]) - max(ra[0], rb[0])
+                oh = min(ra[1] + ra[3], rb[1] + rb[3]) - max(ra[1], rb[1])
                 warns.append(diag(
                     "W-OVERLAP", "warning", f"{ia},{ib}",
-                    f"vertices {ia!r} and {ib!r} overlap",
-                    "move the siblings apart or nest one inside the other"))
+                    f"vertices {ia!r} and {ib!r} overlap by {ow:g}x{oh:g}px",
+                    overlap_fix((label(ids[ia]), ra), (label(ids[ib]), rb))))
     # ElementTree's as_ keyword trap: SubElement(..., {"as_": "geometry"})
     # silently emits an attribute literally named as_ instead of as, which
     # draw.io ignores — the cell then renders without its geometry. Fail fast
@@ -406,8 +490,80 @@ def check_page(diagram):
                     "a decision needs one branch per outcome — add the "
                     "missing outgoing edge(s)"))
 
-    warns += geometry_warnings(cells, ids, parents)
+    geo = geometry_warnings(cells, ids, parents)
+    warns += geo + shared_port_warnings(cells, ids) + label_bg_warnings(geo, ids)
     return errors, warns
+
+
+def shared_port_warnings(cells, ids):
+    """Edge ends stacking on one node: same side (unpinned) or same pinned point.
+
+    Sides are computed like edgeports.py does (``side_facing``); self-loops are
+    skipped (both ends sit on one node by construction). An unpinned end only
+    stacks when the edge has an ``edgeStyle`` (orthogonal, elbow, ...): those
+    attach at the middle of the side, while a straight floating edge aims at
+    its peer's centre and lands on a distinct perimeter point.
+    """
+    rects = {}
+    for c in cells:
+        if c.get("vertex") == "1" and not is_edge_label(c):
+            r = abs_rect(c, ids)
+            if r and not any(v != v for v in r):
+                rects[c.get("id")] = r
+    groups = {}
+    for e in cells:
+        src, dst = e.get("source"), e.get("target")
+        if e.get("edge") != "1" or src not in rects or dst not in rects or src == dst:
+            continue
+        style = e.get("style") or ""
+        for end, me, peer in (("source", src, dst), ("target", dst, src)):
+            prefix = "exit" if end == "source" else "entry"
+            if (style_num(style, prefix + "X") is not None
+                    and style_num(style, prefix + "Y") is not None):
+                px, py = endpoint(e, end, ids)
+                where = f"at ({round(px, 2):g},{round(py, 2):g})"
+            elif re.search(r"(?:^|;)edgeStyle=(?!none(?:;|$))", style):
+                where = f"on its {side_facing(rects[me], rects[peer])} side"
+            else:
+                continue
+            groups.setdefault((me, where), []).append(e.get("id"))
+    warns = []
+    for (node, where), eids in groups.items():
+        n = len(eids)
+        if n < 2:
+            continue
+        slots = ", ".join(f"{k}/{n + 1}" for k in range(1, n + 1))
+        warns.append(diag(
+            "W-SHARED-PORT", "warning", node,
+            f"node {node!r} has {n} edge ends {where} "
+            f"({', '.join(repr(i) for i in eids)})",
+            "run scripts/edgeports.py, or pin the ends along that side "
+            f"(exitX/exitY, entryX/entryY) at {slots}"))
+    return warns
+
+
+def label_bg_warnings(geo, ids):
+    """Labelled edges with no label background whose route crosses something.
+
+    ``geo`` is geometry_warnings' output: only edges already flagged there
+    (W-EDGE-CROSS / W-EDGE-THROUGH-VERTEX) are considered.
+    """
+    hit = []
+    for d in geo:
+        hit += [eid for eid in d["subject"].split(",") if eid not in hit]
+    warns = []
+    for eid in hit:
+        e = ids.get(eid)
+        if (e is None or not (e.get("value") or "").strip()
+                or "labelBackgroundColor=" in (e.get("style") or "")):
+            continue
+        warns.append(diag(
+            "W-LABEL-NO-BG", "warning", eid,
+            f"edge {eid!r} label {label(e)!r} has no background and its "
+            "route crosses another edge or a vertex",
+            "add labelBackgroundColor=#FFFFFF (or the page fill) to the "
+            "edge style so the label stays readable"))
+    return warns
 
 
 def render(d, severity):
@@ -445,12 +601,13 @@ def main():
             print(render(e, "error"))
         print(f"{len(errors)} error(s), {len(warns)} warning(s)")
     if args.score:
-        lines = [d["message"] for d in errors + warns]
+        codes = [d["code"] for d in errors + warns]
         # Weighted by how badly each defect hurts readability. Comparable only
-        # across variants of the SAME graph (same nodes/edges).
-        through = sum(1 for m in lines if "routes through" in m)
-        cross = sum(1 for m in lines if " cross" in m)
-        olap = sum(1 for m in lines if " overlap" in m)
+        # across variants of the SAME graph (same nodes/edges). W-SHARED-PORT
+        # and W-LABEL-NO-BG are deliberately not scored.
+        through = codes.count("W-EDGE-THROUGH-VERTEX")
+        cross = codes.count("W-EDGE-CROSS")
+        olap = codes.count("W-OVERLAP")
         print(f"score: {20 * through + 10 * cross + 5 * olap} "
               f"({through} through-vertex, {cross} crossings, {olap} overlaps)")
     if errors or (args.strict and warns):
