@@ -5,6 +5,27 @@ on [Keep a Changelog](https://keepachangelog.com/), and the project follows
 semantic-ish versioning (the `metadata.version` field in
 `skills/drawio-skill/SKILL.md`).
 
+## [Unreleased]
+
+### Added
+
+- **Validator: `W-SHARED-PORT` and `W-LABEL-NO-BG` warnings**: `validate.py`
+  now flags two or more unpinned ends of orthogonal or elbow edges on the
+  same side of one node (side computed as `edgeports.py` does; straight
+  floating edges are exempt) or pinned ends at identical coordinates,
+  and a labelled edge with no `labelBackgroundColor` when that edge already
+  crosses another edge or a vertex. Neither code counts toward `--score`.
+
+### Changed
+
+- **Validator: fix hints name the exact move**: `W-OVERLAP` reports the
+  overlap size and the smallest single-axis, grid-rounded move that clears it
+  with a 20px gap (`move 'Cache' right 40px (to x=280)`), naming cells by
+  label. `W-EDGE-THROUGH-VERTEX` names the offending segment and proposes a
+  waypoint 20px outside the crossed vertex. `--score` now counts findings by
+  code instead of message text; scores are unchanged. `side_facing` and
+  `SIDES` moved from `edgeports.py` into `validate.py`.
+
 ## [3.5.0] - 2026-11-22
 
 ### Fixed

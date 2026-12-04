@@ -675,6 +675,156 @@ class TestValidateSwimlaneWaypoints(unittest.TestCase):
         self.assertIn("edge 'e2' routes through vertex 'C'", r.stdout)
 
 
+class TestValidateFixHints(unittest.TestCase):
+    """Findings name the measured defect and the exact move that fixes it."""
+
+    HEAD = ('<mxfile><diagram name="P1"><mxGraphModel><root>'
+            '<mxCell id="0"/><mxCell id="1" parent="0"/>')
+    TAIL = "</root></mxGraphModel></diagram></mxfile>"
+
+    @staticmethod
+    def _v(cid, x, y, w=80, h=40, value=""):
+        return (f'<mxCell id="{cid}" value="{value}" vertex="1" parent="1">'
+                f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
+
+    @staticmethod
+    def _e(eid, src, dst, style="", value=""):
+        return (f'<mxCell id="{eid}" value="{value}" style="{style}" edge="1" parent="1" '
+                f'source="{src}" target="{dst}"><mxGeometry relative="1" as="geometry"/></mxCell>')
+
+    def _findings(self, body, *flags):
+        with tempfile.NamedTemporaryFile("w", suffix=".drawio", delete=False) as f:
+            f.write(self.HEAD + body + self.TAIL)
+            path = f.name
+        try:
+            r = run("validate.py", path, "--json", *flags)
+        finally:
+            os.unlink(path)
+        return json.loads(r.stdout)["findings"]
+
+    def _codes(self, body):
+        return [d["code"] for d in self._findings(body)]
+
+    def _score(self, xml):
+        with tempfile.NamedTemporaryFile("w", suffix=".drawio", delete=False) as f:
+            f.write(xml)
+            path = f.name
+        try:
+            return run("validate.py", path, "--score").stdout.strip().splitlines()[-1]
+        finally:
+            os.unlink(path)
+
+    # --- W-OVERLAP ---
+    def test_overlap_reports_size_and_smallest_grid_move(self):
+        body = (self._v("a", 0, 0, 160, 60, "&lt;b&gt;API&lt;/b&gt;")
+                + self._v("c", 125, 20, 120, 40, "Cache"))
+        (d,) = [d for d in self._findings(body) if d["code"] == "W-OVERLAP"]
+        self.assertEqual(d["message"], "vertices 'a' and 'c' overlap by 35x40px")
+        self.assertEqual(d["fix"], "move 'Cache' right 60px (to x=185)")
+
+    def test_overlap_fix_names_unlabelled_cell_by_id_and_skips_negative_moves(self):
+        # Moving 'b' left/up would leave the canvas; right and down tie at 30px
+        # and the first direction tried (right) wins.
+        body = self._v("a", 0, 0, 100, 40) + self._v("b", 90, 30, 100, 200)
+        (d,) = [d for d in self._findings(body) if d["code"] == "W-OVERLAP"]
+        self.assertEqual(d["message"], "vertices 'a' and 'b' overlap by 10x10px")
+        self.assertEqual(d["fix"], "move 'b' right 30px (to x=120)")
+
+    def test_overlap_not_reported_for_separate_vertices(self):
+        body = self._v("a", 0, 0) + self._v("b", 100, 0)
+        self.assertNotIn("W-OVERLAP", self._codes(body))
+
+    # --- W-EDGE-THROUGH-VERTEX ---
+    def test_through_vertex_names_segment_and_detour_waypoint(self):
+        findings = self._findings(TestValidateGeometry.THROUGH[len(self.HEAD):-len(self.TAIL)])
+        (d,) = [d for d in findings if d["code"] == "W-EDGE-THROUGH-VERTEX"]
+        self.assertEqual(d["message"],
+                         "edge 'e' routes through vertex 'v' (segment (100,100)-(300,100))")
+        self.assertEqual(d["fix"], 'add a waypoint at (300,60) (<Array as="points">), '
+                                   "20px above 'v', so the route goes around it")
+
+    def test_through_vertex_not_reported_for_autorouted_edge(self):
+        body = TestValidateGeometry.AUTOROUTE[len(self.HEAD):-len(self.TAIL)]
+        self.assertNotIn("W-EDGE-THROUGH-VERTEX", self._codes(body))
+
+    # --- W-SHARED-PORT ---
+    def test_shared_port_two_unpinned_ends_on_one_side(self):
+        ortho = "edgeStyle=orthogonalEdgeStyle;"
+        body = (self._v("a", 0, 0) + self._v("b", 200, 0) + self._v("c", 200, 30)
+                + self._e("e1", "a", "b", ortho) + self._e("e2", "a", "c", ortho))
+        (d,) = [d for d in self._findings(body) if d["code"] == "W-SHARED-PORT"]
+        self.assertEqual(d["subject"], "a")
+        self.assertEqual(d["message"], "node 'a' has 2 edge ends on its E side ('e1', 'e2')")
+        self.assertEqual(d["fix"], "run scripts/edgeports.py, or pin the ends along that "
+                                   "side (exitX/exitY, entryX/entryY) at 1/3, 2/3")
+
+    def test_shared_port_identical_pinned_ends(self):
+        pin = "exitX=1;exitY=0.5;"
+        body = (self._v("a", 0, 0) + self._v("b", 200, 0) + self._v("c", 0, 200)
+                + self._e("e1", "a", "b", pin) + self._e("e2", "a", "c", pin))
+        (d,) = [d for d in self._findings(body) if d["code"] == "W-SHARED-PORT"]
+        self.assertEqual(d["message"], "node 'a' has 2 edge ends at (80,20) ('e1', 'e2')")
+
+    def test_shared_port_not_reported_for_distinct_pins_or_sides(self):
+        body = (self._v("a", 0, 0) + self._v("b", 200, 0) + self._v("c", 200, 30)
+                + self._v("d", 0, 200)
+                + self._e("e1", "a", "b", "exitX=1;exitY=0.25;")
+                + self._e("e2", "a", "c", "exitX=1;exitY=0.75;")
+                + self._e("e3", "a", "d"))
+        self.assertNotIn("W-SHARED-PORT", self._codes(body))
+
+    def test_shared_port_not_reported_for_straight_floating_edges(self):
+        # Straight floating edges aim at the peer's centre: distinct points.
+        body = (self._v("a", 0, 0) + self._v("b", 200, 0) + self._v("c", 200, 30)
+                + self._e("e1", "a", "b") + self._e("e2", "a", "c",
+                                                    "edgeStyle=none;"))
+        self.assertNotIn("W-SHARED-PORT", self._codes(body))
+
+    def test_edgeports_output_has_no_shared_port(self):
+        ep = load("edgeports")
+        import xml.etree.ElementTree as ET
+
+        ortho = "edgeStyle=orthogonalEdgeStyle;"
+        body = (self._v("a", 0, 0) + self._v("b", 200, 0) + self._v("c", 200, 30)
+                + self._e("e1", "a", "b", ortho) + self._e("e2", "a", "c", ortho))
+        self.assertIn("W-SHARED-PORT", self._codes(body))
+        root = ET.fromstring(self.HEAD + body + self.TAIL)
+        cells = list(root.iter("mxCell"))
+        by_id = {c.get("id"): c for c in cells}
+        for (edge, end), (px, py) in ep.assign(cells, by_id).items():
+            edge.set("style", ep.set_style(edge.get("style"), end, px, py))
+        fixed = ET.tostring(root, encoding="unicode")
+        self.assertNotIn("W-SHARED-PORT",
+                         self._codes(fixed[len(self.HEAD):-len(self.TAIL)]))
+
+    # --- W-LABEL-NO-BG ---
+    CROSS_BODY = TestValidateGeometry.CROSS[len(HEAD):-len(TAIL)]
+
+    def test_label_no_bg_on_crossing_labelled_edge(self):
+        body = self.CROSS_BODY.replace('id="e1" edge="1"', 'id="e1" value="yes" edge="1"')
+        (d,) = [d for d in self._findings(body) if d["code"] == "W-LABEL-NO-BG"]
+        self.assertEqual(d["subject"], "e1")
+        self.assertIn("labelBackgroundColor=", d["fix"])
+
+    def test_label_no_bg_not_reported_with_background_or_without_crossing(self):
+        with_bg = self.CROSS_BODY.replace(
+            'id="e1" edge="1"', 'id="e1" value="yes" style="labelBackgroundColor=#FFFFFF;" edge="1"')
+        self.assertNotIn("W-LABEL-NO-BG", self._codes(with_bg))
+        no_cross = (self._v("a", 0, 0) + self._v("b", 200, 0)
+                    + self._e("e1", "a", "b", value="yes"))
+        self.assertNotIn("W-LABEL-NO-BG", self._codes(no_cross))
+
+    # --- --score ---
+    def test_score_counts_codes_and_ignores_new_warnings(self):
+        expected = "score: 10 (0 through-vertex, 1 crossings, 0 overlaps)"
+        self.assertEqual(self._score(TestValidateGeometry.CROSS), expected)
+        labelled = TestValidateGeometry.CROSS.replace(
+            'id="e1" edge="1"', 'id="e1" value="yes" edge="1"')
+        self.assertEqual(self._score(labelled), expected)
+        self.assertEqual(self._score(TestValidateGeometry.THROUGH),
+                         "score: 20 (1 through-vertex, 0 crossings, 0 overlaps)")
+
+
 class TestValidateFlowchartChecks(unittest.TestCase):
     """Decision-exit completeness and the ElementTree as_ keyword trap."""
 
