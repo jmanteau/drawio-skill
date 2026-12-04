@@ -22,12 +22,23 @@ semantic-ish versioning (the `metadata.version` field in
   floating edges are exempt) or pinned ends at identical coordinates,
   and a labelled edge with no `labelBackgroundColor` when that edge already
   crosses another edge or a vertex. Neither code counts toward `--score`.
-
 - **Style presets: learn from a brand source**: the learn flow now accepts an
   `http(s)://` URL, a design-token folder, or an installed skill directory.
   The new design-source extraction path treats the content as untrusted data,
   maps brand colours to palette slots, checks 4.5:1 text contrast, and records
   `source.type` as `url`, `folder`, or `skill` (added to `schema.json`).
+- **Diagram type guide and starter templates**: `references/diagram-types.md`
+  opens with a selection guide ("If you're showing... -> type -> template ->
+  route") covering 59 types, 9 semantic patterns, and "don't draw" cases. 81
+  editable `.drawio` starters in `templates/` (plus `seqlayout.py` inputs for
+  the two sequence templates) and one reference per new type in
+  `references/types/` with best-for, draw.io layout conventions, budget, and
+  anti-patterns. Templates use only default-palette colours, stay strict-clean,
+  and are checked by `tests/test_templates.py`. Chart templates draw static
+  values; isometric templates are lower fidelity. The creation workflow picks
+  a type from the guide when none is named and suggests a better type when
+  the requested one fights the content. Adapted from diagram-design (MIT);
+  see `templates/NOTICE.md`.
 
 ### Changed
 

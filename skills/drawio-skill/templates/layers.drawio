@@ -1,0 +1,35 @@
+<mxfile host="drawio-skill">
+  <diagram id="layers" name="Layers">
+    <mxGraphModel dx="1100" dy="560" grid="1" gridSize="10" guides="1" page="1" pageWidth="1100" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="l5" value="" style="rounded=0;html=1;container=1;collapsible=0;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="200" y="60" width="840" height="70" as="geometry"/></mxCell>
+        <mxCell id="l5-tag" value="L5" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#666666;" vertex="1" parent="l5"><mxGeometry x="20" y="20" width="60" height="30" as="geometry"/></mxCell>
+        <mxCell id="l5-name" value="UI surface" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="l5"><mxGeometry x="100" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l5-note" value="chat, editor, canvas" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=right;fontSize=11;fontColor=#666666;" vertex="1" parent="l5"><mxGeometry x="520" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l4" value="" style="rounded=0;html=1;container=1;collapsible=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="200" y="130" width="840" height="70" as="geometry"/></mxCell>
+        <mxCell id="l4-tag" value="L4" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="l4"><mxGeometry x="20" y="20" width="60" height="30" as="geometry"/></mxCell>
+        <mxCell id="l4-name" value="Agent harness" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="l4"><mxGeometry x="100" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l4-note" value="tools, memory, loop" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=right;fontSize=11;fontColor=#666666;" vertex="1" parent="l4"><mxGeometry x="520" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l3" value="" style="rounded=0;html=1;container=1;collapsible=0;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="200" y="200" width="840" height="70" as="geometry"/></mxCell>
+        <mxCell id="l3-tag" value="L3" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#666666;" vertex="1" parent="l3"><mxGeometry x="20" y="20" width="60" height="30" as="geometry"/></mxCell>
+        <mxCell id="l3-name" value="Prompt layer" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="l3"><mxGeometry x="100" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l3-note" value="system, few-shot, caching" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=right;fontSize=11;fontColor=#666666;" vertex="1" parent="l3"><mxGeometry x="520" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l2" value="" style="rounded=0;html=1;container=1;collapsible=0;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="200" y="270" width="840" height="70" as="geometry"/></mxCell>
+        <mxCell id="l2-tag" value="L2" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#666666;" vertex="1" parent="l2"><mxGeometry x="20" y="20" width="60" height="30" as="geometry"/></mxCell>
+        <mxCell id="l2-name" value="SDK / client" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="l2"><mxGeometry x="100" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l2-note" value="auth, retries, streaming" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=right;fontSize=11;fontColor=#666666;" vertex="1" parent="l2"><mxGeometry x="520" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l1" value="" style="rounded=0;html=1;container=1;collapsible=0;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="200" y="340" width="840" height="70" as="geometry"/></mxCell>
+        <mxCell id="l1-tag" value="L1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#666666;" vertex="1" parent="l1"><mxGeometry x="20" y="20" width="60" height="30" as="geometry"/></mxCell>
+        <mxCell id="l1-name" value="Model weights" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=15;fontStyle=1;fontColor=#333333;" vertex="1" parent="l1"><mxGeometry x="100" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="l1-note" value="opus, sonnet, haiku" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=right;fontSize=11;fontColor=#666666;" vertex="1" parent="l1"><mxGeometry x="520" y="20" width="300" height="30" as="geometry"/></mxCell>
+        <mxCell id="dir-top" value="ABSTRACTION" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="60" y="60" width="120" height="20" as="geometry"/></mxCell>
+        <mxCell id="dir-bottom" value="SILICON" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="60" y="390" width="120" height="20" as="geometry"/></mxCell>
+        <mxCell id="dir-arrow" value="" style="endArrow=block;endSize=6;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="120" y="380" as="sourcePoint"/><mxPoint x="120" y="90" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="focal-title" value="FOCAL LAYER" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=10;fontColor=#666666;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="200" y="440" width="200" height="20" as="geometry"/></mxCell>
+        <mxCell id="focal-note" value="The harness is where most product differentiation actually lives: tools, memory, and the loop that stitches model calls into useful work." style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;verticalAlign=top;fontSize=12;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="200" y="460" width="840" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

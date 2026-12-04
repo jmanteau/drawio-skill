@@ -1,0 +1,73 @@
+{
+  "title": "Sequence OAuth",
+  "participants": [
+    {
+      "id": "client",
+      "label": "Client<br>SPA SDK"
+    },
+    {
+      "id": "api",
+      "label": "Resource API<br>Bearer gate"
+    },
+    {
+      "id": "auth",
+      "label": "Auth<br>token refresh"
+    }
+  ],
+  "messages": [
+    {
+      "from": "client",
+      "to": "api",
+      "label": "GET /resource + bearer"
+    },
+    {
+      "note": "alt [token valid]",
+      "over": "api"
+    },
+    {
+      "from": "api",
+      "to": "client",
+      "label": "200 body",
+      "return": true
+    },
+    {
+      "note": "[else] 401",
+      "over": "api"
+    },
+    {
+      "from": "api",
+      "to": "client",
+      "label": "401",
+      "return": true
+    },
+    {
+      "from": "client",
+      "to": "auth",
+      "label": "POST /token (refresh)"
+    },
+    {
+      "from": "auth",
+      "to": "client",
+      "label": "200 new access",
+      "return": true
+    },
+    {
+      "from": "client",
+      "to": "api",
+      "label": "GET /resource (retry)"
+    },
+    {
+      "from": "api",
+      "to": "auth",
+      "label": "audit",
+      "async": true,
+      "activate": false
+    },
+    {
+      "from": "api",
+      "to": "client",
+      "label": "200 body",
+      "return": true
+    }
+  ]
+}

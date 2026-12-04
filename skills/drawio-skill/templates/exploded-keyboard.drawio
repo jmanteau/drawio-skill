@@ -1,0 +1,25 @@
+<mxfile host="drawio-skill">
+  <diagram id="exploded-keyboard" name="Exploded">
+    <mxGraphModel dx="900" dy="980" grid="1" gridSize="10" guides="1" page="1" pageWidth="900" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="keycaps" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="90" y="40" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="switches" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="90" y="210" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="plate" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="90" y="380" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="pcb" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="90" y="550" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="case" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="80" y="720" width="320" height="180" as="geometry"/></mxCell>
+        <mxCell id="e-keycaps-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="125" as="sourcePoint"/><mxPoint x="396" y="125" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="keycaps-label" value="&lt;b&gt;Keycaps&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;PBT, 51 KEYS&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="105" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-switches-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="295" as="sourcePoint"/><mxPoint x="396" y="295" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="switches-label" value="&lt;b&gt;Switches&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;MECHANICAL, LINEAR&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="275" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-plate-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="465" as="sourcePoint"/><mxPoint x="396" y="465" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="plate-label" value="&lt;b&gt;Plate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;STEEL, ONE CUTOUT PER KEY&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="445" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-pcb-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="635" as="sourcePoint"/><mxPoint x="396" y="635" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="pcb-label" value="&lt;b&gt;PCB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;HOT-SWAP SOCKETS&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="615" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-case-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="810" as="sourcePoint"/><mxPoint x="406" y="810" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="case-label" value="&lt;b&gt;Case&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;ALUMINIUM TRAY&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="790" width="240" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

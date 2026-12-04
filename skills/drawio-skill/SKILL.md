@@ -18,7 +18,7 @@ and accessible publishing over a shared Diagram IR.
 
 | Request | Route |
 | --- | --- |
-| Natural-language diagram with precise styling | Read `references/diagram-types.md`, then `references/xml-authoring.md` and author XML |
+| Natural-language diagram with precise styling | Pick the type and starter from the selection guide in `references/diagram-types.md` (templates in `templates/`), then read `references/xml-authoring.md` and author XML |
 | What to leave out, how much fits on one page, focal accent, pre-export checklist | Read `references/design-rules.md` |
 | Standard flowchart/mindmap/gantt/timeline/etc. with no special styling | If draw.io >=30, read `references/mermaid-authoring.md` and convert Mermaid to native `.drawio` |
 | Large graph (~15+ nodes) that needs automatic layout | Use `autolayout.py`; read `references/autolayout.md` before passing any `--layout` value |
@@ -75,9 +75,13 @@ path it found. The bundled exporters resolve it themselves, so a name mismatch
 
 1. Infer the diagram type, audience, scope, output format, and location from the
    request. Ask only when a missing choice materially changes the result;
-   default to PNG plus `.drawio` in the working directory. Before drawing,
-   state the type, audience, and planned cuts in one line (see
-   `references/design-rules.md`).
+   default to PNG plus `.drawio` in the working directory. When no type is
+   named, pick it from the selection guide in `references/diagram-types.md`;
+   when the requested type fights the content (a "flowchart" of an order
+   moving from placed to refunded is a lifecycle), name the better type and
+   why. Start from the type's template in `templates/` when it has one.
+   Before drawing, state the type, audience, and planned cuts in one line
+   (see `references/design-rules.md`).
 2. Select the authoring route from the table above. For a data-backed diagram,
    prefer Diagram IR and preserve provenance. For a large graph, use an importer
    or `autolayout.py`; do not hand-place more than roughly fifteen nodes.

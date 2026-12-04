@@ -1,0 +1,22 @@
+<mxfile host="drawio-skill">
+  <diagram id="exploded-phone" name="Exploded">
+    <mxGraphModel dx="900" dy="525" grid="1" gridSize="10" guides="1" page="1" pageWidth="900" pageHeight="525" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="display" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="120" y="40" width="240" height="140" as="geometry"/></mxCell>
+        <mxCell id="board" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="120" y="180" width="100" height="70" as="geometry"/></mxCell>
+        <mxCell id="battery" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="240" y="225" width="120" height="80" as="geometry"/></mxCell>
+        <mxCell id="housing" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="120" y="305" width="240" height="140" as="geometry"/></mxCell>
+        <mxCell id="e-display-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="110" as="sourcePoint"/><mxPoint x="366" y="110" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="display-label" value="&lt;b&gt;Display&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;OLED, COVER GLASS&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="90" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-board-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="215" as="sourcePoint"/><mxPoint x="226" y="215" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="board-label" value="&lt;b&gt;Logic board&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;SOC, CAMERAS&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="195" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-battery-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="265" as="sourcePoint"/><mxPoint x="366" y="265" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="battery-label" value="&lt;b&gt;Battery&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;LI-ION CELL&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="245" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="e-housing-leader" style="endArrow=oval;endSize=4;startArrow=none;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="508" y="375" as="sourcePoint"/><mxPoint x="366" y="375" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="housing-label" value="&lt;b&gt;Housing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;ALUMINIUM FRAME&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="520" y="355" width="240" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
