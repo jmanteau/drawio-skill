@@ -1,0 +1,17 @@
+{
+  "title": "Sequence",
+  "participants": [
+    {"id": "reader", "label": "Reader<br>Browser"},
+    {"id": "edge", "label": "Cloudflare<br>Pages cache"},
+    {"id": "origin", "label": "Astro Origin<br>SSR + MDX"},
+    {"id": "analytics", "label": "Analytics<br>Beacon (async)"}
+  ],
+  "messages": [
+    {"from": "reader", "to": "edge", "label": "GET /articles/slug"},
+    {"from": "edge", "to": "origin", "label": "cache miss: origin"},
+    {"from": "origin", "to": "origin", "label": "render MDX"},
+    {"from": "origin", "to": "edge", "label": "200 HTML + max-age", "return": true},
+    {"from": "edge", "to": "reader", "label": "200 edge-cached", "return": true},
+    {"from": "reader", "to": "analytics", "label": "pageview beacon", "async": true}
+  ]
+}

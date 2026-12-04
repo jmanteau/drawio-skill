@@ -1,0 +1,24 @@
+<mxfile host="drawio-skill">
+  <diagram id="axonometric-plan-warehouse" name="Axonometric plan">
+    <mxGraphModel dx="1000" dy="660" grid="1" gridSize="10" guides="1" page="1" pageWidth="1000" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="plate" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="120" y="160" width="760" height="380" as="geometry"/></mxCell>
+        <mxCell id="receiving" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="290" y="210" width="120" height="90" as="geometry"/></mxCell>
+        <mxCell id="receiving-tag" value="&lt;b&gt;Receiving&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;3 dock doors&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="receiving"><mxGeometry x="0" y="10" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="storage" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="390" y="200" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="storage-tag" value="&lt;b&gt;Storage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;6 racks&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="storage"><mxGeometry x="90" y="50" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="packing" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="620" y="280" width="200" height="130" as="geometry"/></mxCell>
+        <mxCell id="packing-tag" value="&lt;b&gt;Packing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;3 stations&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#d79b00;" vertex="1" parent="packing"><mxGeometry x="40" y="30" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="pick-zone" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="250" y="310" width="220" height="140" as="geometry"/></mxCell>
+        <mxCell id="pick-zone-tag" value="&lt;b&gt;Pick zone&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;carts, flow rack&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="pick-zone"><mxGeometry x="50" y="30" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="shipping" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="430" y="370" width="200" height="130" as="geometry"/></mxCell>
+        <mxCell id="shipping-tag" value="&lt;b&gt;Shipping&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;3 dock doors&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="shipping"><mxGeometry x="40" y="30" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="legend-focal" value="" style="rounded=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="120" y="580" width="20" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-focal-label" value="Focal zone" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="150" y="580" width="140" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-note" value="Goods move left to right; packing is where most orders wait, so it gets the accent." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="300" y="570" width="580" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

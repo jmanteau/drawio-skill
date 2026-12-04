@@ -1,0 +1,23 @@
+<mxfile host="drawio-skill">
+  <diagram id="nested" name="Nested">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" page="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="global" value="~/.claude/ (global)" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=4;fontSize=11;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="60" y="90" width="1080" height="520" as="geometry"/></mxCell>
+        <mxCell id="vault" value="~/vault/ (notes)" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=4;fontSize=11;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="global"><mxGeometry x="40" y="50" width="1000" height="420" as="geometry"/></mxCell>
+        <mxCell id="business" value="/business" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=4;fontSize=11;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="vault"><mxGeometry x="40" y="50" width="920" height="320" as="geometry"/></mxCell>
+        <mxCell id="marketing" value="/marketing" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=4;fontSize=11;fontStyle=1;fillColor=#f5f5f5;strokeColor=#333333;fontColor=#333333;" vertex="1" parent="business"><mxGeometry x="40" y="50" width="840" height="220" as="geometry"/></mxCell>
+        <mxCell id="project" value="/project" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=14;spacingTop=4;fontSize=11;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#d79b00;" vertex="1" parent="marketing"><mxGeometry x="40" y="50" width="760" height="120" as="geometry"/></mxCell>
+        <mxCell id="global-file" value="" style="shape=note;size=8;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="global"><mxGeometry x="1050" y="480" width="20" height="30" as="geometry"/></mxCell>
+        <mxCell id="vault-file" value="" style="shape=note;size=8;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="vault"><mxGeometry x="970" y="380" width="20" height="30" as="geometry"/></mxCell>
+        <mxCell id="business-file" value="" style="shape=note;size=8;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="business"><mxGeometry x="890" y="280" width="20" height="30" as="geometry"/></mxCell>
+        <mxCell id="marketing-file" value="" style="shape=note;size=8;html=1;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="marketing"><mxGeometry x="810" y="180" width="20" height="30" as="geometry"/></mxCell>
+        <mxCell id="project-title" value='&lt;b style="font-size:18px"&gt;PROJECT GUIDANCE&lt;/b&gt;&lt;br&gt;&lt;font color="#666666"&gt;inherits every level above&lt;/font&gt;' style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=center;fontColor=#333333;fontSize=12;" vertex="1" parent="project"><mxGeometry x="220" y="30" width="320" height="60" as="geometry"/></mxCell>
+        <mxCell id="callout" value="no imports, no configuration" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=14;fontStyle=2;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="880" y="30" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="e-callout-project" value="" style="html=1;dashed=1;endArrow=oval;endSize=4;strokeColor=#666666;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;curved=1;" edge="1" parent="1" source="callout" target="project-title"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="footnote" value="structure IS the index" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=14;fontStyle=2;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="60" y="640" width="260" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

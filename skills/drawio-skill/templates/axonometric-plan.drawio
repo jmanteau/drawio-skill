@@ -1,0 +1,24 @@
+<mxfile host="drawio-skill">
+  <diagram id="axonometric-plan" name="Axonometric plan">
+    <mxGraphModel dx="1000" dy="660" grid="1" gridSize="10" guides="1" page="1" pageWidth="1000" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="plate" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="120" y="160" width="760" height="380" as="geometry"/></mxCell>
+        <mxCell id="open-office" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="320" y="150" width="360" height="200" as="geometry"/></mxCell>
+        <mxCell id="open-office-tag" value="&lt;b&gt;Open office&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;24 desks&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="open-office"><mxGeometry x="120" y="70" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="meeting-room" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="600" y="260" width="240" height="150" as="geometry"/></mxCell>
+        <mxCell id="meeting-room-tag" value="&lt;b&gt;Meeting room&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;12 seats&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#d79b00;" vertex="1" parent="meeting-room"><mxGeometry x="60" y="40" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="lobby" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="170" y="260" width="240" height="150" as="geometry"/></mxCell>
+        <mxCell id="lobby-tag" value="&lt;b&gt;Lobby&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;reception&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="lobby"><mxGeometry x="60" y="40" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="booth" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="360" y="350" width="80" height="70" as="geometry"/></mxCell>
+        <mxCell id="booth-tag" value="&lt;b&gt;Booth&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;1 person&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="booth"><mxGeometry x="0" y="0" width="80" height="40" as="geometry"/></mxCell>
+        <mxCell id="kitchen" value="" style="html=1;whiteSpace=wrap;shape=isoCube2;backgroundOutline=1;isoAngle=15;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="410" y="350" width="240" height="150" as="geometry"/></mxCell>
+        <mxCell id="kitchen-tag" value="&lt;b&gt;Kitchen&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#666666&quot;&gt;café, lockers&lt;/font&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="kitchen"><mxGeometry x="60" y="40" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="legend-focal" value="" style="rounded=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="120" y="580" width="20" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-focal-label" value="Focal room" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="150" y="580" width="140" height="20" as="geometry"/></mxCell>
+        <mxCell id="legend-note" value="Walls cut at desk height so every room reads from one view; the meeting room is the one under discussion." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="300" y="570" width="580" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
